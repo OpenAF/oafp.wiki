@@ -1,6 +1,7 @@
 Some noteworthy examples of usage per category:
 
 * [Mixing with Unix commands](#mixing-with-unix-commands)
+* [Manipulate text](#manipulate-text)
 * [Using docker](#using-docker)
 * [Using Kubectl](#using-kubectl)
 * [Using Excel](#using-excel)
@@ -13,6 +14,21 @@ Some noteworthy examples of usage per category:
 ```bash
 # Creates a data.ndjson file where each record is formatted from json files in /some/data 
 find /some/data -name "*.json" -exec oafp {} output=json \; > data.ndjson
+```
+
+## Manipulate text
+
+**Command:**
+```bash
+# Get a json with the lyrics of a song
+curl -s https://api.lyrics.ovh/v1/Coldplay/Viva%20La%20Vida | oafp path="substring(lyrics,index_of(lyrics, '\n'),length(lyrics))"
+```
+
+**Result:**
+```
+I used to rule the world
+[...]
+Oooooh Oooooh Oooooh
 ```
 
 ## Using docker
