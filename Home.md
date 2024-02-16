@@ -2,6 +2,7 @@ Some noteworthy examples of usage per category:
 
 * [Mixing with Unix commands](#mixing-with-unix-commands)
 * [Manipulate text](#manipulate-text)
+* [Using JSON schemas](#using-json-schemas)
 * [Using docker](#using-docker)
 * [Using Kubectl](#using-kubectl)
 * [Using Excel](#using-excel)
@@ -31,6 +32,24 @@ I used to rule the world
 Oooooh Oooooh Oooooh
 ```
 
+## Using JSON schema
+
+**Command:**
+```bash
+# Get a list of schemas
+oafp cmd="curl https://raw.githubusercontent.com/SchemaStore/schemastore/master/src/api/json/catalog.json" path="schemas[].{name:name,description:description,files:to_string(fileMatch)}" out=ctable
+```
+
+**Result:**
+```
+                             name                              │                                                description                                                 │                                         files                                          
+───────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────────────────────────┼────────────────────────────────────────────────────────────────────────────────────────
+1Password SSH Agent Config                                     │Configuration file for the 1Password SSH agent                                                              │["**/1password/ssh/agent.toml"]                                                         
+Application Accelerator                                        │Application Accelerator for VMware Tanzu                                                                    │["accelerator.yaml"]                                                                    
+AnyWork Automation Configuration                               │AnyWork Automation Configuration used to configure automation scripts on AnyWork                            │[".awc.yaml",".awc.yml",".awc.json",".awc.jsonc",".awc"]                                
+[...]
+```
+
 ## Using docker
 
 **Command:**
@@ -41,7 +60,6 @@ rks:Networks,ports:Ports,Status:Status}" sql="select * order by networks,state,n
 
 **Result:**
 ```
-
      id     │          name          │ state │            image             │       networks       │                         ports                         │  Status  
 ────────────┼────────────────────────┼───────┼──────────────────────────────┼──────────────────────┼───────────────────────────────────────────────────────┼──────────
 af3adb5b8349│registry                │running│registry:2                    │bridge,k3d-k3s-default│0.0.0.0:5000->5000/tcp                                 │Up 2 hours
