@@ -32,7 +32,7 @@ I used to rule the world
 Oooooh Oooooh Oooooh
 ```
 
-## Using JSON schema
+## Using JSON schemas
 
 **Command:**
 ```bash
