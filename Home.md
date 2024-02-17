@@ -2,6 +2,7 @@ Some noteworthy examples of usage per category:
 
 * [Mixing with Unix commands](#mixing-with-unix-commands)
 * [Manipulate text](#manipulate-text)
+* [Parsing UNIX files](#parsing-unix-files)
 * [Using JSON schemas](#using-json-schemas)
 * [Using docker](#using-docker)
 * [Using Kubectl](#using-kubectl)
@@ -30,6 +31,13 @@ curl -s https://api.lyrics.ovh/v1/Coldplay/Viva%20La%20Vida | oafp path="substri
 I used to rule the world
 [...]
 Oooooh Oooooh Oooooh
+```
+
+## Parsing UNIX files
+
+**Command:**
+```bash
+cat syslog | oafp in=raw path="split(trim(@),'\n').map(&split(@, ' ').{ date: concat([0],concat(' ',[1])), time: [2], host: [3], process: [4], message: join(' ',[5:]) }, [])"
 ```
 
 ## Using JSON schemas
