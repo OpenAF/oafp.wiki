@@ -50,6 +50,12 @@ cat syslog | oafp in=raw path="split(trim(@),'\n').map(&split(@, ' ').{ date: co
 curl -s https://ifconfig.co/json | oafp flatmap=true out=map
 ```
 
+**Command:**
+```bash
+# Converting the Cloudflare DNS trace info
+curl -s https://1.1.1.1/cdn-cgi/trace | oafp in=ini out=ctree
+```
+
 ## Using JSON schemas
 
 **Command:**
