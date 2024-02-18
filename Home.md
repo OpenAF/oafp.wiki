@@ -3,6 +3,7 @@ Some noteworthy examples of usage per category:
 * [Mixing with Unix commands](#mixing-with-unix-commands)
 * [Manipulate text](#manipulate-text)
 * [Parsing UNIX files](#parsing-unix-files)
+* [External APIs](#external-apis)
 * [Using JSON schemas](#using-json-schemas)
 * [Using docker](#using-docker)
 * [Using Kubectl](#using-kubectl)
@@ -37,7 +38,16 @@ Oooooh Oooooh Oooooh
 
 **Command:**
 ```bash
+# Converting the Unix’s syslog into a json output
 cat syslog | oafp in=raw path="split(trim(@),'\n').map(&split(@, ' ').{ date: concat([0],concat(' ',[1])), time: [2], host: [3], process: [4], message: join(' ',[5:]) }, [])"
+```
+
+## External APIs
+
+**Command:**
+```bash
+# Generating a simple table of the current public IP address
+curl -s https://ifconfig.co/json | oafp flatmap=true out=map
 ```
 
 ## Using JSON schemas
