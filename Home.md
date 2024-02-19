@@ -13,10 +13,14 @@ Some noteworthy examples of usage per category:
 
 ## Mixing with Unix commands
 
-**Command:**
+**Commands:**
 ```bash
 # Creates a data.ndjson file where each record is formatted from json files in /some/data 
 find /some/data -name "*.json" -exec oafp {} output=json \; > data.ndjson
+```
+```bash
+# Parse /proc/cpuinfo into an array
+cat /proc/cpuinfo | sed "s/^$/---/mg" | ./oafp in=yaml path="[?not_null(@)]" out=ctree
 ```
 
 ## Manipulate text
