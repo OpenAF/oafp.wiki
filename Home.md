@@ -41,6 +41,10 @@ Oooooh Oooooh Oooooh
 # Converting the Unix’s syslog into a json output
 cat syslog | oafp in=raw path="split(trim(@),'\n').map(&split(@, ' ').{ date: concat([0],concat(' ',[1])), time: [2], host: [3], process: [4], message: join(' ',[5:]) }, [])"
 ```
+```bash
+# Converting /etc/os-release to SQL insert statements
+oafp cmd="cat /etc/os-release" in=ini outkey=release path="[@]" sql="select '$HOSTNAME' \"HOST\", *" out=sql sqlnocreate=true
+```
 
 ## External APIs
 
@@ -48,10 +52,7 @@ cat syslog | oafp in=raw path="split(trim(@),'\n').map(&split(@, ' ').{ date: co
 ```bash
 # Generating a simple table of the current public IP address
 curl -s https://ifconfig.co/json | oafp flatmap=true out=map
-```
 
-**Command:**
-```bash
 # Converting the Cloudflare DNS trace info
 curl -s https://1.1.1.1/cdn-cgi/trace | oafp in=ini out=ctree
 ```
