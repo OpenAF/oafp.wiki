@@ -11,6 +11,7 @@ Some noteworthy examples of usage per category:
 * [Using Excel](#using-excel)
 * [Using ChatGPT](#using-chatgpt)
 * [Using Ollama](#using-ollama)
+* [Using DB](#using-db)
 * [Using Ch](#using-ch)
 
 ## Mixing with Unix commands
@@ -306,6 +307,20 @@ Dhaka      │18568373  │Bangladesh
 [#10 rows]
 ```
 
+## Using DB
+
+### H2
+
+**Commands:**
+```bash
+# Store the json result of a command into a H2 database table
+oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | oafp out=db dbjdbc="jdbc:h2:./data" dbuser=sa dbpass=sa dbtable=data
+```
+```bash
+# Perform a SQL query over a H2 database
+echo "select * from \"data\"" | oafp in=db indbjdbc="jdbc:h2:./data" indbuser=sa indbpass=sa out=ctable
+```
+
 ## Using CH
 
 ### Etcd
@@ -325,9 +340,9 @@ echo "" | oafp in=ch inch="(type: etcd3, options: (host: localhost, port: 2379),
 **Commands:**
 ```bash
 # Store the json results of a command into a H2 MVStore file
-oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | ./oafp.js out=ch ch="(type: mvs, options: (file: data.db))" chkey=canonicalPath
+oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | oafp out=ch ch="(type: mvs, options: (file: data.db))" chkey=canonicalPath
 ```
 ```bash
 # Retrieve all keys stores in a H2 MVStore file
-echo "" | ./oafp.js in=ch inch="(type: mvs, options: (file: data.db))" out=ctable
+echo "" | oafp in=ch inch="(type: mvs, options: (file: data.db))" out=ctable
 ```
