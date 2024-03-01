@@ -321,6 +321,20 @@ oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | oafp out=db dbjdbc="jd
 echo "select * from \"data\"" | oafp in=db indbjdbc="jdbc:h2:./data" indbuser=sa indbpass=sa out=ctable
 ```
 
+### SQLite
+
+**Commands:**
+```bash
+# Retrieve and install the JDBC driver for SQLite
+ojob ojob.io/db/getDriver op=install db=sqlite
+# Store the json result on a SQLite database table
+oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | oafp out=db dbjdbc="jdbc:sqlite:data.db" dbtable=data dblib=sqlite
+```
+```bash
+# Perform a query over a database using JDBC
+echo "select * from data" | oafp in=db indbjdbc="jdbc:sqlite:data.db" indbtable=data indblib=sqlite out=ctable
+```
+
 ## Using CH
 
 ### Etcd
