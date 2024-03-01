@@ -11,6 +11,7 @@ Some noteworthy examples of usage per category:
 * [Using Excel](#using-excel)
 * [Using ChatGPT](#using-chatgpt)
 * [Using Ollama](#using-ollama)
+* [Using Ch](#using-ch)
 
 ## Mixing with Unix commands
 
@@ -303,4 +304,16 @@ Cairo      │20636449  │Egypt
 Osaka      │19365701  │Japan     
 Dhaka      │18568373  │Bangladesh
 [#10 rows]
+```
+
+## Using CH
+
+**Commands:**
+```bash
+# Copy the json result of a command into an etcd database
+oaf -c "\$o(io.listFiles('.').files,{__format:'json'})" | oafp out=ch ch="(type: etcd3, options: (host: localhost, port: 2379), lib: 'etcd3.js')" chkey=canonicalPath
+```
+```bash
+# Getting all data stored in an etcd database
+echo "" | oafp in=ch inch="(type: etcd3, options: (host: localhost, port: 2379), lib: 'etcd3.js')" out=ctable
 ```
