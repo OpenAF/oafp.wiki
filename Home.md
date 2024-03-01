@@ -2,6 +2,7 @@ Some noteworthy examples of usage per category:
 
 * [Mixing with Unix commands](#mixing-with-unix-commands)
 * [Manipulate text](#manipulate-text)
+* [Parsing UNIX commands](#parsing-unix-commands)
 * [Parsing UNIX files](#parsing-unix-files)
 * [External APIs](#external-apis)
 * [Using JSON schemas](#using-json-schemas)
@@ -36,6 +37,18 @@ curl -s https://api.lyrics.ovh/v1/Coldplay/Viva%20La%20Vida | oafp path="substri
 I used to rule the world
 [...]
 Oooooh Oooooh Oooooh
+```
+
+## Parsing UNIX commands
+
+**Commands:**
+```bash
+# Converting the Unix’s systemctl list-timers
+systemctl list-timers | head -n -3 | oafp in=lines linesvisual=true linesjoin=true out=ctable
+```
+```bash
+# Converting the Unix’s systemctl list-units
+systemctl list-units | head -n -6 | oafp in=lines linesvisual=true linesjoin=true path="[].delete(@,'')" out=ctable
 ```
 
 ## Parsing UNIX files
