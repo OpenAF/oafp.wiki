@@ -23,6 +23,11 @@ find /some/data -name "*.json" -exec oafp {} output=json \; > data.ndjson
 # Parse /proc/cpuinfo into an array
 cat /proc/cpuinfo | sed "s/^$/---/mg" | ./oafp in=yaml path="[?not_null(@)]" out=ctree
 ```
+```bash
+# Parse the result of the ls command
+ls -lad --time-style="+%Y-%m-%d %H:%M" * | oafp in=lines path="map(&split_re(@,'\\s+').{permissions:[0]
+,id:[1],user:[2],group:[3],size:[4],date:[5],time:[6],file:[7]},[])" linesjoin=true out=ctable
+```
 
 ## Manipulate text
 
