@@ -50,6 +50,11 @@ systemctl list-timers | head -n -3 | oafp in=lines linesvisual=true linesjoin=tr
 # Converting the Unix’s systemctl list-units
 systemctl list-units | head -n -6 | oafp in=lines linesvisual=true linesjoin=true path="[].delete(@,'')" out=ctable
 ```
+```bash
+# Converting the Unix’s systemctl list-units into an overview table
+systemctl list-units | head -n -6 | oafp in=lines linesvisual=true linesjoin=true path="[].delete(@,'')" sql="select \"LOAD\", \"ACTIVE SUB\", count
+(1) as \"COUNT\" group by \"LOAD\", \"ACTIVE SUB\"" sqlfilter=advanced out=ctable
+```
 
 ## Parsing UNIX files
 
