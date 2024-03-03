@@ -205,6 +205,31 @@ k3d-k3s-default-server-0│4       │4       │3.85 GB │3.85 GB │77.6 GB  
 [#1 row]
 ```
 
+---
+
+**Command:**
+```bash
+# Build an output table from kubectl get pods with namespace, pod name, container name and corresponding resources
+kubectl get pods -A -o json | oafp path="items[].{ ns: metadata.namespace, name: metadata.name, container: join(',',spec.containers[].name), resources: to_slon(s
+pec.containers[].resources) }" out=ctable
+```
+
+**Result:**
+```
+    ns     │                 name                 │      container       │                           resources                            
+───────────┼──────────────────────────────────────┼──────────────────────┼────────────────────────────────────────────────────────────────
+kube-system│coredns-77ccd57875-25jr4              │coredns               │[(limits: (memory: 170Mi), requests: (cpu: 100m, memory: 70Mi))]
+kube-system│svclb-socks-server-00fc08b8-zgw8m     │lb-tcp-1080           │[()]                                                            
+kube-system│local-path-provisioner-957fdf8bc-7vc8g│local-path-provisioner│[()]                                                            
+kube-system│metrics-server-648b5df564-prq2r       │metrics-server        │[(requests: (cpu: 100m, memory: 70Mi))]                         
+kube-system│svclb-traefik-f37ea49c-tj7lw          │lb-tcp-80,lb-tcp-443  │[() | ()]                                                       
+kube-system│helm-install-traefik-crd-xpnrr        │helm                  │[()]                                                            
+kube-system│helm-install-traefik-2f4xn            │helm                  │[()]                                                            
+kube-system│socks-server-d7c8c4d78-vs4vj          │oaf                   │[()]                                                            
+kube-system│traefik-64f55bb67d-tllw7              │traefik               │[()]                                                            
+[#9 rows]
+```
+
 ## Using Excel
 
 **Command:**
