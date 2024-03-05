@@ -229,6 +229,31 @@ kube-system│traefik-64f55bb67d-tllw7              │traefik               │
 [#9 rows]
 ```
 
+---
+
+**Command:**
+```bash
+# Build an output table from kubectl get pods with node, namespace, pod name, container name and corresponding resources
+kubectl get pods -A -o json | oafp path="items[].amerge({ node: spec.nodeName, ns: metadata.namespace, pod: metadata.name }, spec.containers[].{ container: name, resources: to_slon(resources) })[]" sql="select node, ns, pod, container, resources order by node, ns, pod, container" out=ctable
+```
+
+**Result:**
+```bash
+          node          │    ns     │                 pod                  │      container       │                          resources                           
+────────────────────────┼───────────┼──────────────────────────────────────┼──────────────────────┼──────────────────────────────────────────────────────────────
+k3d-k3s-default-server-0│kube-system│coredns-77ccd57875-659xc              │coredns               │(limits: (memory: 170Mi), requests: (cpu: 100m, memory: 70Mi))
+k3d-k3s-default-server-0│kube-system│helm-install-traefik-b6l27            │helm                  │()                                                            
+k3d-k3s-default-server-0│kube-system│helm-install-traefik-crd-npmc8        │helm                  │()                                                            
+k3d-k3s-default-server-0│kube-system│local-path-provisioner-957fdf8bc-kfxkr│local-path-provisioner│()                                                            
+k3d-k3s-default-server-0│kube-system│metrics-server-648b5df564-vmjrw       │metrics-server        │(requests: (cpu: 100m, memory: 70Mi))                         
+k3d-k3s-default-server-0│kube-system│socks-server-d7c8c4d78-tpwg6          │oaf                   │()                                                            
+k3d-k3s-default-server-0│kube-system│svclb-socks-server-dc24b0be-dx4px     │lb-tcp-1080           │()                                                            
+k3d-k3s-default-server-0│kube-system│svclb-traefik-9ef3fc4c-sj2ln          │lb-tcp-443            │()                                                            
+k3d-k3s-default-server-0│kube-system│svclb-traefik-9ef3fc4c-sj2ln          │lb-tcp-80             │()                                                            
+k3d-k3s-default-server-0│kube-system│traefik-64f55bb67d-s6fvf              │traefik               │()                                                            
+[#10 rows]
+```
+
 ## Using Excel
 
 **Command:**
