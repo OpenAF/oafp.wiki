@@ -210,7 +210,7 @@ k3d-k3s-default-server-0│4       │4       │3.85 GB │3.85 GB │77.6 GB  
 **Command:**
 ```bash
 # Build an output table from kubectl get pods with namespace, pod name, container name and corresponding resources
-kubectl get pods -A -o json | oafp path="items[].{ ns: metadata.namespace, name: metadata.name, container: join(',',spec.containers[].name), resources: to_slon(spec.containers[].resources) }" out=ctable
+kubectl get pods -A -o json | oafp path="items[].amerge({ ns: metadata.namespace, pod: metadata.name }, spec.containers[].{ container: name, resources: to_slon(resources) })[]" sql="select ns, pod, container, resources order by ns, pod, container" out=ctable
 ```
 
 **Result:**
