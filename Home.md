@@ -38,6 +38,10 @@ route | sed "1d" | oafp in=lines linesjoin=true linesvisual=true linesvisualsepr
 # Parse the ‘ip tcp_metrics’ command
 ip tcp_metrics | sed 's/^/target: /g' | sed 's/$/\n\n---\n/g' | sed 's/ \([a-z]*\) /\n\1: /g' | head -n -2 | oafp in=yaml path="[].{target:target,age:from_timeAbbr(replace(age,'[sec|\.]','','')),cwnd:cwnd,rtt:from_timeAbbr(rtt),rttvar:from_timeAbbr(rttvar),source:source}" sql="select * order by target" out=ctable
 ```
+```bash
+# Parse the ‘arp’ command output
+arp | oafp in=lines linesvisual=true linesjoin=true out=ctable
+```
 
 ## Manipulate text
 
