@@ -42,6 +42,10 @@ ip tcp_metrics | sed 's/^/target: /g' | sed 's/$/\n\n---\n/g' | sed 's/ \([a-z]*
 # Parse the ‘arp’ command output
 arp | oafp in=lines linesvisual=true linesjoin=true out=ctable
 ```
+```bash
+# Loop over the current active network connections
+oafp cmd="netstat -tun | sed \"1d\"" in=lines linesvisual=true linesjoin=true linesvisualsepre="\\s+(\\?\!Address)" out=ctable loop=1
+```
 
 ## Manipulate text
 
