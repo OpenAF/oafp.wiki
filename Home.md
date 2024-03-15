@@ -5,6 +5,7 @@ Some noteworthy examples of usage per category:
 * [Parsing UNIX commands](#parsing-unix-commands)
 * [Parsing UNIX files](#parsing-unix-files)
 * [External APIs](#external-apis)
+* [Grids](#grids)
 * [Using JSON schemas](#using-json-schemas)
 * [Using docker](#using-docker)
 * [Using Kubectl](#using-kubectl)
@@ -138,6 +139,14 @@ curl -s https://ifconfig.co/json | oafp flatmap=true out=map
 ```bash
 # Converting the Cloudflare DNS trace info
 curl -s https://1.1.1.1/cdn-cgi/trace | oafp in=ini out=ctree
+```
+
+## Grids
+
+**Commands:**
+```bash
+# Grid with Java's threads, class loaders, heap and metaspace from a Java's hsperf file
+oafp /tmp/hsperfdata_user/12345 in=hsperf path=java out=grid grid="[[(title:Threads,type:chart,obj:'int threads.live:green:live threads.livePeak:red:peak threads.daemon:blue:daemon -min:0')|(title:Class Loaders,type:chart,obj:'int cls.loadedClasses:blue:loaded cls.unloadedClasses:red:unloaded')]|[(title:Heap,type:chart,obj:'bytes __mem.total:red:total __mem.used:blue:used -min:0')|(title:Metaspace,type:chart,obj:'bytes __mem.metaTotal:blue:total __mem.metaUsed:green:used -min:0')]]" loop=1
 ```
 
 ## Using JSON schemas
