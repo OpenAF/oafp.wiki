@@ -14,6 +14,7 @@ Some noteworthy examples of usage per category:
 * [Using Ollama](#using-ollama)
 * [Using DB](#using-db)
 * [Using Ch](#using-ch)
+* [Using ElasticSearch](#using-elasticsearch)
 
 ## Mixing with Unix commands
 
@@ -430,4 +431,32 @@ oaf -c "\$o(listFilesRecursive('.'),{__format:'json'})" | oafp out=ch ch="(type:
 ```bash
 # Retrieve all keys stores in a H2 MVStore file
 echo "" | oafp in=ch inch="(type: mvs, options: (file: data.db))" out=ctable
+```
+
+## Using ElasticSearch
+
+**Commands:**
+```bash
+# Get an overview of the cluster health
+curl -s "http://elastic.search:9200/_cat/health?format=json" | oafp out=ctable
+```
+```bash
+# Get indices overview
+curl -s "http://elastic.search:9200/_cat/indices?format=json&bytes=b" | oafp sql="select * order by index" out=ctable
+```
+```bash
+# Get cluster nodes overview
+curl -s "http://elastic.search:9200/_cat/nodes?format=json" | oafp sql="select * order by ip" out=ctable
+```
+```bash
+# Get per host data allocation
+curl -s "http://elastic.search:9200/_cat/allocation?format=json&bytes=b" | oafp sql="select * order by host" out=ctable
+```
+```bash
+# Get current cluster settings flat
+curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true&flat_settings=true" | oafp out=ctree
+```
+```bash
+# Get current cluster settings non-flatted
+curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true" | oafp out=ctree
 ```
