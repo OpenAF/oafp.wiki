@@ -460,3 +460,11 @@ curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true&flat
 # Get current cluster settings non-flatted
 curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true" | oafp out=ctree
 ```
+```bash
+# Get the settings for a specific index
+curl -s "http://127.0.0.1:9200/kibana_sample_data_flights/_settings" | oafp out=ctree
+```
+```bash
+# Get stats per node
+curl -s "http://127.0.0.1:9200/_nodes/stats/indices/search" | oafp out=ctree
+```
