@@ -79,6 +79,11 @@ systemctl list-units | head -n -6 | oafp in=lines linesvisual=true linesjoin=tru
 systemctl list-units | head -n -6 | oafp in=lines linesvisual=true linesjoin=true path="[].delete(@,'')" sql="select \"LOAD\", \"ACTIVE SUB\", count
 (1) as \"COUNT\" group by \"LOAD\", \"ACTIVE SUB\"" sqlfilter=advanced out=ctable
 ```
+```bash
+# Converting the Unix's df output
+df --output=target,fstype,size,used,avail,pcent | tail -n +2 | oafp in=lines linesjoin=true path="[].split_re(@, ' +').{filesystem:[0],type:[1],size:[2],used:[3
+],available:[4],use:[5]}" out=ctable
+```
 
 ## Parsing UNIX files
 
