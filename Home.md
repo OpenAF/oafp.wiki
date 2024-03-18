@@ -435,6 +435,8 @@ echo "" | oafp in=ch inch="(type: mvs, options: (file: data.db))" out=ctable
 
 ## Using ElasticSearch
 
+### Health
+
 **Commands:**
 ```bash
 # Get an overview of the cluster health
@@ -461,10 +463,18 @@ curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true&flat
 curl -s "http://elastic.search:9200/_cluster/settings?include_defaults=true" | oafp out=ctree
 ```
 ```bash
+# Get stats per node
+curl -s "http://127.0.0.1:9200/_nodes/stats/indices/search" | oafp out=ctree
+```
+
+### Index related
+
+**Commands:**
+```bash
 # Get the settings for a specific index
 curl -s "http://127.0.0.1:9200/kibana_sample_data_flights/_settings" | oafp out=ctree
 ```
 ```bash
-# Get stats per node
-curl -s "http://127.0.0.1:9200/_nodes/stats/indices/search" | oafp out=ctree
+# Get count per index
+curl -s "http://127.0.0.1:9200/kibana_sample_data_flights/_count" | oafp
 ```
